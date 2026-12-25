@@ -1,0 +1,77 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root { color-scheme: light dark; --bg: light-dark(#fff, #131614); --ink: light-dark(#171a18, #eceeec); --soft: light-dark(#5c635f, #a1a9a4); --line: light-dark(#dfe3e0, #2d322f); --accent: light-dark(#155e4b, #7fcfb4); }
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); background: var(--bg); color: var(--ink); font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--soft); }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.skip { position: absolute; left: 20px; top: -60px; padding: 8px 14px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 12px; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 32px; padding: 20px 0; }
+header a { display: inline-block; padding: 10px 0; text-decoration: none; }
+.name { font-weight: 700; }
+nav { display: flex; gap: 28px; }
+
+.intro { padding: clamp(64px, 13vh, 136px) 0 clamp(72px, 14vh, 144px); }
+h1 { max-width: 19em; font-size: clamp(32px, 5vw, 56px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.intro > p { max-width: 34em; margin-top: 28px; font-size: 19px; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.links a, button { padding: 8px 0; color: var(--ink); font: inherit; }
+button { border: 0; background: none; cursor: pointer; text-decoration: underline 1px var(--soft); text-underline-offset: .2em; }
+.links a:hover, button:hover { color: var(--accent); }
+
+section { display: grid; grid-template-columns: 1fr 4fr; gap: 24px 40px; padding: 48px 0 56px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+h2 { font-size: 17px; font-weight: 600; color: var(--accent); }
+h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.three div p { margin-top: 8px; }
+.also { grid-column: 1 / -1; color: var(--soft); }
+.list { display: grid; gap: 28px; }
+.list li { display: grid; grid-template-columns: 5fr 9fr 5fr; gap: 4px 32px; }
+.note { font-size: 15px; line-height: 1.7; color: var(--soft); }
+dl { display: grid; grid-template-columns: 4em 1fr; gap: 16px 24px; max-width: 46em; }
+dt { font-weight: 600; }
+.mail { font-size: clamp(22px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.015em; overflow-wrap: anywhere; }
+#contact .links { margin-top: 16px; }
+#contact { padding-bottom: 96px; }
+
+@media (max-width: 860px) {
+  section { grid-template-columns: 1fr; padding: 40px 0 44px; }
+  .list li { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .three { grid-template-columns: 1fr; gap: 24px; }
+  header { padding: 12px 0; }
+  nav { width: 100%; justify-content: space-between; gap: 12px; font-size: 16px; }
+  .intro { padding-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Prints as a compact resume. */
+@media print {
+  @page { margin: 14mm; }
+  :root { color-scheme: light; }
+  body { max-width: none; padding: 0; font-size: 9.5pt; line-height: 1.4; }
+  nav, .skip, button { display: none; }
+  header { padding: 0; }
+  .name { font-size: 18pt; }
+  .intro { padding: 0 0 12pt; }
+  h1 { font-size: 13pt; max-width: none; letter-spacing: 0; }
+  .intro > p { margin-top: 4pt; max-width: none; font-size: 9.5pt; }
+  .intro .links { display: none; }
+  section { grid-template-columns: 1fr 5fr; gap: 0 16pt; padding: 8pt 0; }
+  h2, h3 { font-size: 9.5pt; }
+  .three { grid-template-columns: repeat(3, 1fr); gap: 6pt 14pt; }
+  .three div p { margin-top: 2pt; }
+  .list { gap: 5pt; }
+  .list li { grid-template-columns: 5fr 9fr 5fr; gap: 0 12pt; break-inside: avoid; }
+  .note { font-size: 8.5pt; }
+  dl { gap: 4pt 10pt; max-width: none; }
+  .mail { font-size: 11pt; }
+  #contact { padding-bottom: 0; break-inside: avoid; }
+  #contact .links { margin-top: 0; }
+}
