@@ -27,10 +27,13 @@ button { border: 0; background: none; cursor: pointer; text-decoration: underlin
 section { display: grid; grid-template-columns: 1fr 4fr; gap: 24px 40px; padding: 48px 0 56px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
 h2 { font-size: 17px; font-weight: 600; color: var(--accent); }
 h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.three div p { margin-top: 8px; }
 .list { display: grid; gap: 28px; }
 .list > li { display: grid; grid-template-columns: 5fr 9fr 5fr; gap: 4px 32px; }
+.big { gap: 44px; }
+.big h3 { font-size: clamp(26px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
+.big b { font-size: 19px; }
+.big .points { margin-top: 6px; }
+.note b { display: block; color: var(--accent); }
 .note { font-size: 15px; line-height: 1.7; color: var(--soft); }
 .points { padding-left: 1.1em; list-style: disc; }
 .points li::marker { color: var(--soft); }
@@ -46,7 +49,6 @@ dt { font-weight: 600; }
   .list > li { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .three { grid-template-columns: 1fr; gap: 24px; }
   header { padding: 12px 0; }
   nav { width: 100%; justify-content: space-between; gap: 12px; font-size: 16px; }
   .intro { padding-top: 48px; }
@@ -67,10 +69,12 @@ dt { font-weight: 600; }
   .intro .links { display: none; }
   section { grid-template-columns: 54pt 1fr; gap: 0 12pt; padding: 5pt 0; }
   h2, h3 { font-size: 8.4pt; line-height: 1.32; }
-  .three { grid-template-columns: repeat(3, 1fr); gap: 6pt 14pt; }
-  .three div p { margin-top: 2pt; }
   .list { gap: 3pt; }
   .list > li { grid-template-columns: 4fr 11fr 5fr; gap: 0 10pt; break-inside: avoid; }
+  .big { gap: 5pt; }
+  .big h3 { font-size: 13pt; }
+  .big b { font-size: 9pt; }
+  .big .points { margin-top: 0; columns: 2; }
   .note { font-size: 7.8pt; line-height: 1.4; }
   dl { gap: 2pt 10pt; max-width: none; }
   .mail { font-size: 11pt; }
