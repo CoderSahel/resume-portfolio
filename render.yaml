@@ -1,0 +1,9 @@
+# Hosting settings for https://sahelbej.onrender.com
+services:
+  - type: web
+    name: sahelbej
+    runtime: static
+    repo: https://github.com/CoderSahel/resume-portfolio
+    branch: main
+    buildCommand: echo "Nothing to build"
+    staticPublishPath: site
